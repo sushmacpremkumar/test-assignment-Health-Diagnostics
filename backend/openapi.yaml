@@ -1,0 +1,62 @@
+openapi: 3.0.0
+info:
+  title: Fleet Events API
+  version: 0.1.0
+
+paths:
+  /events:
+    get:
+      summary: Query events
+      parameters:
+        - name: vehicle
+          in: query
+          schema:
+            type: string
+        - name: code
+          in: query
+          schema:
+            type: string
+        - name: level
+          in: query
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          schema:
+            type: string
+            format: date-time
+      responses:
+        "200":
+          description: ok
+
+  /events/ingest:
+    post:
+      summary: ingest newline-separated log lines
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: string
+      responses:
+        "200":
+          description: inserted count
+
+  /events/agg/errors-per-vehicle:
+    get:
+      summary: errors per vehicle
+
+  /events/agg/top-codes:
+    get:
+      summary: most frequent codes
+
+  /events/agg/critical-vehicles:
+    get:
+      summary: vehicles in critical state
